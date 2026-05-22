@@ -1,0 +1,294 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+}
+
+.panel,
+.ticket-panel {
+  background: #1f2937;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.header-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-box {
+  background: #facc15;
+  color: black;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.header-card h1 {
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 5px;
+}
+
+.category-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.category-box button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.category-box .active {
+  background: #facc15;
+  color: black;
+  font-weight: bold;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #374151;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-card span {
+  display: block;
+  margin: 8px 0;
+  color: #d1d5db;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-header div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clear-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ticket {
+  background: white;
+  color: black;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.ticket-title {
+  text-align: center;
+}
+
+.ticket-items {
+  margin-top: 15px;
+}
+
+.ticket-item {
+  margin-bottom: 15px;
+}
+
+.item-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.qty-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.qty-controls button {
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.notes-box {
+  margin-top: 20px;
+}
+
+.print-btn {
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 16px;
+  margin-top: 15px;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== MODO CELULAR ===== */
+
+@media (max-width: 768px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .panel,
+  .ticket-panel {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .productos {
+    grid-template-columns: 1fr;
+  }
+
+  .producto {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .categorias {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .categorias button {
+    min-width: max-content;
+  }
+
+  .ticket {
+    font-size: 14px;
+  }
+
+  .imprimir-btn {
+    position: sticky;
+    bottom: 10px;
+    z-index: 999;
+  }
+}
+
+/* ===== IMPRESION TERMICA ===== */
+
+@media print {
+
+  body * {
+    visibility: hidden;
+  }
+
+  #ticket,
+  #ticket * {
+    visibility: visible;
+  }
+
+  #ticket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    background: white;
+    color: black;
+    padding: 10px;
+    font-size: 12px;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .ticket-title h3 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .ticket-title p {
+    text-align: center;
+    margin: 0;
+  }
+
+  .item-line {
+    font-size: 12px;
+  }
+
+  .total {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+}
